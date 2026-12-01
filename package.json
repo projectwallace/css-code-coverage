@@ -51,7 +51,7 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.64.1",
-		"@projectwallace/preset-oxlint": "^0.0.11",
+		"@projectwallace/preset-oxlint": "^0.0.13",
 		"@types/node": "^26.6.5",
 		"c8": "^12.0.0",
 		"knip": "^6.42.1",
