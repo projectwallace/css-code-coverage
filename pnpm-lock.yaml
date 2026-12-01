@@ -16,14 +16,14 @@ importers:
         version: 0.20.0
       '@projectwallace/format-css':
         specifier: ^3.2.2
-        version: 3.2.2
+        version: 3.2.4
     devDependencies:
       '@playwright/test':
         specifier: ^1.64.1
         version: 1.64.1
       '@projectwallace/preset-oxlint':
-        specifier: ^0.0.11
-        version: 0.0.11(oxlint@1.89.0)
+        specifier: ^0.0.13
+        version: 0.0.13(oxlint@1.89.0)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
@@ -566,13 +566,13 @@ packages:
     resolution: {integrity: sha512-DACi18aYryfiiEs/orFYB+1aE9uPkq8DmwwOkrKZydbwqPnP0hUl+0xESnIfbld2p2zF23ufJNfBZyV3HQD0/g==}
     engines: {pnpm: '>=11.0.0'}
 
-  '@projectwallace/format-css@3.2.2':
-    resolution: {integrity: sha512-aikHONswnAIM0n4kfd4Eh6DHhT3zJNb7pxyx5e7BevMTOvetTV9wGFZpDaq9rAMB1rVqfRRLdbPFhlKJR3LB4Q==}
+  '@projectwallace/format-css@3.2.4':
+    resolution: {integrity: sha512-U3ItYYsKndAtv20t/k39CD4R81tgHkkU/cCtXswYwMXMIF1TVa/cBiS5NCWdfvu37Z4QUVX5FP8XnjJoukbwyw==}
     engines: {node: '>=20.12.0', pnpm: '>=11.0.0'}
     hasBin: true
 
-  '@projectwallace/preset-oxlint@0.0.11':
-    resolution: {integrity: sha512-hdrtBKSD3ctKkrug54PfHCJPl0jPs6Uw7Rdl/ZVGvim52jYUXp0lj2fTjEP9GVO1Hy3K/dyXKAeEvaFF1TlC4w==}
+  '@projectwallace/preset-oxlint@0.0.13':
+    resolution: {integrity: sha512-aVyVp2j1qjZEtKKyok2a5WYnArG+Hw1yjL/W0k2Q4sMzUMyt7z9iEg6aR9Nc0gVpknRsZfFRQrKQrZyq5n4pbQ==}
     peerDependencies:
       oxlint: ^1.0.0
 
@@ -1628,11 +1628,11 @@ snapshots:
 
   '@projectwallace/css-parser@0.20.0': {}
 
-  '@projectwallace/format-css@3.2.2':
+  '@projectwallace/format-css@3.2.4':
     dependencies:
       '@projectwallace/css-parser': 0.20.0
 
-  '@projectwallace/preset-oxlint@0.0.11(oxlint@1.89.0)':
+  '@projectwallace/preset-oxlint@0.0.13(oxlint@1.89.0)':
     dependencies:
       oxlint: 1.89.0
 
