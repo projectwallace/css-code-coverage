@@ -4,12 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-catalogs:
-  default:
-    '@projectwallace/css-parser':
-      specifier: ~0.20.1
-      version: 0.20.1
-
 overrides:
   '@projectwallace/css-parser': ~0.20.1
 
@@ -18,7 +12,7 @@ importers:
   .:
     dependencies:
       '@projectwallace/css-parser':
-        specifier: 'catalog:'
+        specifier: ~0.20.1
         version: 0.20.1
       '@projectwallace/format-css':
         specifier: ^3.2.4
