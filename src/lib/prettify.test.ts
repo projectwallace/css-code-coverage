@@ -67,3 +67,24 @@ test('offsets index into prettified.text and yield formatted CSS, not original C
 	expect(recovered).not.toBe(original)
 	expect(recovered).toContain('color: red')
 })
+
+test('keeps the selector after a stray closing } of a parent rule', () => {
+	// Chromium reports nested rules separately, so an uncovered chunk can contain
+	// the closing } of a parent rule that started in a covered chunk
+	let text = 'a{color:green;&:hover{color:blue}}b{color:red}'
+	let chunked = chunkify({
+		text,
+		ranges: [{ start: 0, end: 14 }], // a{color:green;
+		url: 'https://example.com',
+	})
+	let result = prettify(chunked)
+	let uncovered = result.chunks.find((chunk) => !chunk.is_covered)!
+	expect(uncovered.css).toBe('&:hover {\n\tcolor: blue;\n}\n\nb {\n\tcolor: red;\n}')
+})
+
+test('does not remove } inside strings', () => {
+	let text = 'a{content:"}"}}b{color:red}'
+	let chunked = chunkify({ text, ranges: [], url: 'https://example.com' })
+	let result = prettify(chunked)
+	expect(result.text).toBe('a {\n\tcontent: "}";\n}\n\nb {\n\tcolor: red;\n}')
+})
