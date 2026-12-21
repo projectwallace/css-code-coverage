@@ -15,8 +15,8 @@ importers:
         specifier: ~0.21.0
         version: 0.21.0
       '@projectwallace/format-css':
-        specifier: ^3.2.4
-        version: 3.2.4
+        specifier: ^3.2.5
+        version: 3.2.5
     devDependencies:
       '@playwright/test':
         specifier: ^1.66.0
@@ -566,8 +566,8 @@ packages:
     resolution: {integrity: sha512-v1sJgii+TrDyQ9x+qa4XJBIekVbO3A5SzamONJ2GR40GoZvK32bp8Kz3XgATRXQMqxThayUxGoDF8egYYu0q1g==}
     engines: {pnpm: '>=11.0.0'}
 
-  '@projectwallace/format-css@3.2.4':
-    resolution: {integrity: sha512-U3ItYYsKndAtv20t/k39CD4R81tgHkkU/cCtXswYwMXMIF1TVa/cBiS5NCWdfvu37Z4QUVX5FP8XnjJoukbwyw==}
+  '@projectwallace/format-css@3.2.5':
+    resolution: {integrity: sha512-wVMRVoN/TD44pa+fRe6Yw9iYA557D8tg8W2lgH3h3CT0kBpopfAFOxz4QDFS8oq0I972YivGlc90zD/pggkjsg==}
     engines: {node: '>=20.12.0', pnpm: '>=11.0.0'}
     hasBin: true
 
@@ -1594,7 +1594,7 @@ snapshots:
 
   '@projectwallace/css-parser@0.21.0': {}
 
-  '@projectwallace/format-css@3.2.4':
+  '@projectwallace/format-css@3.2.5':
     dependencies:
       '@projectwallace/css-parser': 0.21.0
 
