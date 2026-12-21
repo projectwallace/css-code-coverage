@@ -39,11 +39,13 @@ export function extend_ranges(coverage: Coverage): Coverage {
 			}
 		}
 
-		// If the next non-whitespace character is }, add it to the current range
-		// Cannot reliably include closing } because it may not be the end of the range
+		// If the next non-whitespace characters are }, add them to the current range.
+		// There can be several: when a nested rule is covered, Chromium reports a range ending at the
+		// nested rule's own }, leaving the closing } of its parent rule(s) and/or atrule(s) uncovered.
 		let [char, offset] = next_non_whitespace(text, range.end)
-		if (char === '}') {
+		while (char === '}') {
 			range.end = offset + 1
+			;[char, offset] = next_non_whitespace(text, range.end)
 		}
 	}
 

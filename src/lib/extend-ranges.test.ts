@@ -117,3 +117,23 @@ test.describe('@rules', () => {
 		})
 	})
 })
+
+test.describe('nesting', () => {
+	test('includes closing } of parent rule after covered nested rule', async () => {
+		let css = `body{color:green;& h1{color:red}}a{color:blue}`
+		let coverage = (await generate_coverage(html, { link_css: css })) as Coverage[]
+
+		// Newer Chromium (Playwright >= 1.66) reports nested rules separately, leaving the parent's } uncovered: [0, 32]
+		// Older Chromium reports the whole parent rule: [0, 33]
+		let result = extend_ranges(coverage[0]!)
+		expect(result.ranges).toEqual([{ start: 0, end: 33 }]) // body{color:green;& h1{color:red}}
+	})
+
+	test('includes multiple closing } after covered nested rule', async () => {
+		let css = `@media all{body{color:green;& h1{color:red}}}a{color:blue}`
+		let coverage = (await generate_coverage(html, { link_css: css })) as Coverage[]
+
+		let result = extend_ranges(coverage[0]!)
+		expect(result.ranges.at(-1)!.end).toEqual(css.indexOf('a{color:blue}'))
+	})
+})
