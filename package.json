@@ -47,7 +47,7 @@
 	},
 	"dependencies": {
 		"@projectwallace/css-parser": "catalog:",
-		"@projectwallace/format-css": "^3.2.4"
+		"@projectwallace/format-css": "^3.2.5"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.66.0",

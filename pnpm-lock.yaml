@@ -5,18 +5,18 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@projectwallace/css-parser': ~0.20.1
+  '@projectwallace/css-parser': ~0.21.0
 
 importers:
 
   .:
     dependencies:
       '@projectwallace/css-parser':
-        specifier: ~0.20.1
-        version: 0.20.1
+        specifier: ~0.21.0
+        version: 0.21.0
       '@projectwallace/format-css':
-        specifier: ^3.2.4
-        version: 3.2.4
+        specifier: ^3.2.5
+        version: 3.2.5
     devDependencies:
       '@playwright/test':
         specifier: ^1.66.0
@@ -562,12 +562,12 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@projectwallace/css-parser@0.20.1':
-    resolution: {integrity: sha512-l4xpTYqRpn1rnzAbTwIT2bqgvlYWyrWYox217MFXoV8Fv+UcRDuX9ewQywKfCaZZ60E5xpJ49PO3stoD5hzOOw==}
+  '@projectwallace/css-parser@0.21.0':
+    resolution: {integrity: sha512-v1sJgii+TrDyQ9x+qa4XJBIekVbO3A5SzamONJ2GR40GoZvK32bp8Kz3XgATRXQMqxThayUxGoDF8egYYu0q1g==}
     engines: {pnpm: '>=11.0.0'}
 
-  '@projectwallace/format-css@3.2.4':
-    resolution: {integrity: sha512-U3ItYYsKndAtv20t/k39CD4R81tgHkkU/cCtXswYwMXMIF1TVa/cBiS5NCWdfvu37Z4QUVX5FP8XnjJoukbwyw==}
+  '@projectwallace/format-css@3.2.5':
+    resolution: {integrity: sha512-wVMRVoN/TD44pa+fRe6Yw9iYA557D8tg8W2lgH3h3CT0kBpopfAFOxz4QDFS8oq0I972YivGlc90zD/pggkjsg==}
     engines: {node: '>=20.12.0', pnpm: '>=11.0.0'}
     hasBin: true
 
@@ -947,6 +947,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globster@1.0.1:
     resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
@@ -1591,11 +1592,11 @@ snapshots:
     dependencies:
       playwright: 1.66.0
 
-  '@projectwallace/css-parser@0.20.1': {}
+  '@projectwallace/css-parser@0.21.0': {}
 
-  '@projectwallace/format-css@3.2.4':
+  '@projectwallace/format-css@3.2.5':
     dependencies:
-      '@projectwallace/css-parser': 0.20.1
+      '@projectwallace/css-parser': 0.21.0
 
   '@projectwallace/preset-oxlint@0.0.11(oxlint@1.97.0)':
     dependencies:
