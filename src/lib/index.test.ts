@@ -256,3 +256,32 @@ test('handles empty input', () => {
 	expect(result.total_stylesheets).toBe(0)
 	expect(result.coverage_per_stylesheet).toEqual([])
 })
+
+test.describe('escaped @ in selectors', () => {
+	test('does not hang on \\@ inside :not()', () => {
+		let text = '.a:not(.b\\@m){top:0}\n.c{color:red}'
+		let result = calculate_coverage([
+			{ url: 'https://x.test/a.css', text, ranges: [{ start: 21, end: 34 }] },
+		])
+		expect(result.total_stylesheets).toBe(1)
+		expect(result.covered_lines).toBe(4)
+		expect(result.uncovered_lines).toBe(3)
+		expect(result.coverage_per_stylesheet[0]!.chunks.map((c) => c.is_covered)).toEqual([
+			false,
+			true,
+		])
+	})
+
+	test('does not count an unused rule with \\@ as covered', () => {
+		let text = '.b\\@m{top:0}.c{color:red}'
+		let result = calculate_coverage([
+			{ url: 'https://x.test/a.css', text, ranges: [{ start: 12, end: 25 }] },
+		])
+		expect(result.covered_lines).toBe(4)
+		expect(result.uncovered_lines).toBe(3)
+		expect(result.coverage_per_stylesheet[0]!.chunks.map((c) => c.is_covered)).toEqual([
+			false,
+			true,
+		])
+	})
+})
