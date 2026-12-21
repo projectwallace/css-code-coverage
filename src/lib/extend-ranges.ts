@@ -2,7 +2,17 @@ import type { Coverage } from './parse-coverage'
 
 const AT_SIGN = 64
 const LONGEST_ATRULE_NAME = '@-webkit-font-feature-values'.length
+const BACKSLASH = 92
 const WHITESPACE_REGEX = /\s/
+
+// An `@` is escaped (and thus part of an identifier) when preceded by an odd number of backslashes
+function is_escaped(text: string, offset: number): boolean {
+	let backslashes = 0
+	while (text.charCodeAt(offset - 1 - backslashes) === BACKSLASH) {
+		backslashes++
+	}
+	return backslashes % 2 === 1
+}
 
 // Returns the char at the first non-whitespace position from `offset`, and that position
 function next_non_whitespace(text: string, offset: number): [string, number] {
@@ -29,7 +39,7 @@ export function extend_ranges(coverage: Coverage): Coverage {
 				break
 			}
 
-			if (text.charCodeAt(i) === AT_SIGN) {
+			if (text.charCodeAt(i) === AT_SIGN && !is_escaped(text, i)) {
 				range.start = i
 				// Look if the next character might be the opening { of the atrule's block
 				if (next_non_whitespace(text, range.end)[0] === '{') {

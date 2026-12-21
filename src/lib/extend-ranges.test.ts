@@ -137,3 +137,46 @@ test.describe('nesting', () => {
 		expect(result.ranges.at(-1)!.end).toEqual(css.indexOf('a{color:blue}'))
 	})
 })
+
+test.describe('escaped @ in selectors', () => {
+	test('does not treat \\@ as an @-rule', () => {
+		let text = '.a:not(.b\\@m){top:0}\n.c{color:red}'
+		let result = extend_ranges({
+			url: 'https://x.test/a.css',
+			text,
+			ranges: [{ start: 21, end: 34 }],
+		})
+		expect(result.ranges).toEqual([{ start: 21, end: 34 }])
+	})
+
+	test('ignores \\@ when the range starts right after it', () => {
+		let text = '.b\\@m{top:0}.c{color:red}'
+		let result = extend_ranges({
+			url: 'https://x.test/a.css',
+			text,
+			ranges: [{ start: 12, end: 25 }],
+		})
+		expect(result.ranges).toEqual([{ start: 12, end: 25 }])
+	})
+
+	test('still extends a real @-rule after an escaped @', () => {
+		let text = '.b\\@m{top:0}@media all{a{top:0}}'
+		let result = extend_ranges({
+			url: 'https://x.test/a.css',
+			text,
+			ranges: [{ start: 18, end: 31 }],
+		})
+		expect(result.ranges).toEqual([{ start: 12, end: 32 }])
+	})
+
+	test('treats @ after an escaped backslash (\\\\@) as a real @-rule', () => {
+		let text = '.b\\\\@media all{a{top:0}}'
+		let at = text.indexOf('@')
+		let result = extend_ranges({
+			url: 'https://x.test/a.css',
+			text,
+			ranges: [{ start: at + 7, end: text.length - 1 }],
+		})
+		expect(result.ranges[0]!.start).toEqual(at)
+	})
+})
